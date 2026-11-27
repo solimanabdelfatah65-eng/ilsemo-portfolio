@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="description" content="ILSEMO — Soliman Abdelfatah. Computer Science student and developer building interactive web systems and digital experiences." />
+    <title>ILSEMO® — Soliman Abdelfatah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <canvas class="particle-canvas" aria-hidden="true"></canvas>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="ILSEMO home">ILSEMO<span>®</span><i></i></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="header-availability" href="#contact"><span></span> AVAILABLE FOR SELECT PROJECTS</a>
+    </header>
+
+    <main>
+      <section class="hero section-shell" id="home">
+        <div class="hero-watermark" aria-hidden="true">PORTFOLIO</div>
+        <div class="hero-copy reveal">
+          <p class="eyebrow handwritten">Hello, I'm Soliman <span>—</span></p>
+          <h1>SOLIMAN<span>.</span></h1>
+          <p class="hero-role">COMPUTER SCIENCE STUDENT<br />&amp; DEVELOPER</p>
+          <p class="hero-description">19-year-old Computer Science &amp; Engineering student at NMU, crafting interactive web systems and modern digital experiences.</p>
+          <a class="button button-primary" href="#work">VIEW MY WORK <span>↗</span></a>
+          <div class="social-row" aria-label="Social links">
+            <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">IN</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
+            <span class="social-caption">FIND ME ELSEWHERE</span>
+          </div>
+        </div>
+        <div class="hero-portrait reveal" aria-label="Portrait placeholder">
+          <div class="portrait-frame">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Temporary portrait placeholder — replace with Soliman's personal portrait" />
+            <div class="portrait-shade"></div>
+            <div class="portrait-caption"><span>FIG. 01</span><span>THE MAKER</span></div>
+          </div>
+          <span class="portrait-orbit orbit-one"></span><span class="portrait-orbit orbit-two"></span>
+          <span class="hero-cross cross-one">+</span><span class="hero-cross cross-two">+</span>
+        </div>
+        <div class="hero-stats reveal">
+          <span class="stat-index">01 — THE NUMBERS</span>
+          <div class="stat"><strong>04<span>+</span></strong><span>FEATURED<br />SYSTEMS</span></div>
+          <div class="stat"><strong>01</strong><span>YEAR CS &amp; ENG<br />AT NMU</span></div>
+          <div class="stat"><strong>100<span>%</span></strong><span>PASSION &amp;<br />PRECISION</span></div>
+          <span class="scroll-note"><span class="scroll-line"></span> SCROLL TO EXPLORE</span>
+        </div>
+      </section>
+
+      <section class="work-section section-shell section-space" id="work">
+        <div class="section-topline reveal"><span class="eyebrow"><i></i> SELECTED PROJECTS</span><span class="section-counter">01 / 06</span></div>
+        <div class="work-heading reveal"><h2>WORK THAT<br /><span>SPEAKS.</span></h2><p>Real systems. Thoughtful details.<br />Built to make an impression.</p></div>
+        <div class="filter-row reveal" role="group" aria-label="Filter projects">
+          <button class="filter-button active" data-filter="all">ALL <span>04</span></button>
+          <button class="filter-button" data-filter="web">WEB SYSTEMS</button>
+          <button class="filter-button" data-filter="commerce">E-COMMERCE</button>
+          <button class="filter-button" data-filter="interactive">3D &amp; INTERACTIVE</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal" data-category="web">
+            <a class="project-image image-cafe" href="https://github.com/solimanabdelfatah65-eng/cafe-al-fouad" target="_blank" rel="noreferrer" aria-label="Open Fouad Cafe project on GitHub">
+              <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Warm modern cafe interior" loading="lazy" />
+              <span class="project-number">01</span><span class="project-open">↗</span><span class="image-label">FOUAD / ORDERING SYSTEM</span>
+            </a>
+            <div class="project-meta"><div><p class="project-type">WEB SYSTEMS <span>— 2026</span></p><h3 lang="ar" dir="rtl">كافيه الفؤاد <span class="title-english">/ FOUAD CAFE</span></h3></div><span class="project-arrow">↗</span></div>
+            <p class="project-description">A connected QR menu, live cashier screen, admin dashboard and clear daily sales reports.</p>
+          </article>
+          <article class="project-card reveal" data-category="commerce">
+            <a class="project-image image-roastery" href="https://al-fouad.vercel.app" target="_blank" rel="noreferrer" aria-label="Open Fouad Roastery website">
+              <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Freshly roasted coffee and brewing equipment" loading="lazy" />
+              <span class="project-number">02</span><span class="project-open">↗</span><span class="image-label">FOUAD / ROASTERY</span>
+            </a>
+            <div class="project-meta"><div><p class="project-type">E-COMMERCE <span>— 2026</span></p><h3 lang="ar" dir="rtl">مطحنة وبن الفؤاد <span class="title-english">/ ROASTERY</span></h3></div><span class="project-arrow">↗</span></div>
+            <p class="project-description">A considered coffee shop where customers shape every detail of their fresh blend.</p>
+          </article>
+          <article class="project-card reveal" data-category="web">
+            <a class="project-image image-mm" href="https://alfouad-cafe.vercel.app" target="_blank" rel="noreferrer" aria-label="Open M&M Cafe project">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Coffee cup on a cafe counter" loading="lazy" />
+              <span class="project-number">03</span><span class="project-open">↗</span><span class="image-label">M&amp;M / DIGITAL CAFE</span>
+            </a>
+            <div class="project-meta"><div><p class="project-type">WEB SYSTEMS <span>— 2026</span></p><h3>M&amp;M CAFE DIGITAL SYSTEM</h3></div><span class="project-arrow">↗</span></div>
+            <p class="project-description">A digital menu paired with a QR loyalty card and an integrated cashier control panel.</p>
+          </article>
+          <article class="project-card reveal" data-category="interactive">
+            <a class="project-image image-3d" href="https://github.com/solimanabdelfatah65-eng" target="_blank" rel="noreferrer" aria-label="Explore ILSEMO projects on GitHub">
+              <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Abstract red light trails in a dark space" loading="lazy" />
+              <span class="project-number">04</span><span class="project-open">↗</span><span class="image-label">WEBGL / PLAYGROUND</span>
+            </a>
+            <div class="project-meta"><div><p class="project-type">3D &amp; INTERACTIVE <span>— 2026</span></p><h3>3D INTERACTIVE EXPERIENCES</h3></div><span class="project-arrow">↗</span></div>
+            <p class="project-description">Immersive scenes, glowing particle hearts and audio-reactive visuals built to move.</p>
+          </article>
+        </div>
+        <div class="tech-strip reveal"><span class="tech-label">BUILT WITH</span><div class="tech-list"><span>C++</span><span>VS CODE</span><span>GITHUB</span><span>THREE.JS</span><span>GSAP</span><span>HTML5 / JS</span></div></div>
+      </section>
+
+      <section class="highlights section-shell section-space" id="highlights">
+        <div class="highlight-intro reveal"><p class="eyebrow"><i></i> A FEW THINGS IN MOTION</p><h2>THE WORK.<br /><span>THE FOCUS.</span></h2><div class="highlight-number">04<span>.</span></div><p class="highlight-copy">Different challenges, one shared goal: make every detail feel considered.</p><a class="button button-outline" href="https://github.com/" target="_blank" rel="noreferrer">EXPLORE GITHUB <span>↗</span></a></div>
+        <div class="milestone-list reveal">
+          <div class="milestone"><span>Smart QR Cafe &amp; POS Architecture</span><strong>2026</strong><span class="milestone-arrow">↗</span></div>
+          <div class="milestone"><span>Custom E-Commerce Roastery Platform</span><strong>2026</strong><span class="milestone-arrow">↗</span></div>
+          <div class="milestone"><span>3D WebGL &amp; Audio-Reactive Visuals</span><strong>2026</strong><span class="milestone-arrow">↗</span></div>
+          <div class="milestone"><span>C++ Foundations &amp; Problem Solving</span><strong>NMU</strong><span class="milestone-arrow">↗</span></div>
+        </div>
+      </section>
+
+      <section class="idea-section section-shell section-space">
+        <div class="idea-copy reveal"><p class="eyebrow"><i></i> THE PROCESS, MADE VISIBLE</p><h2>FROM IDEA.<br /><span>TO REALITY.</span></h2><p>Good work starts with a rough sketch. The right details turn it into a fast, functional interface people love to use.</p><span class="idea-annotation">THOUGHTFUL FROM THE FIRST FRAME <i>↗</i></span></div>
+        <div class="comparison reveal" aria-label="Interactive before and after interface comparison">
+          <div class="comparison-before">
+            <div class="mock-window">
+              <div class="mock-top"><span></span><span></span><span></span><small>LAYOUT-STUDY.fig</small></div>
+              <div class="wireframe">
+                <span class="wire-brand"></span><span class="wire-nav"></span><span class="wire-hero"></span><span class="wire-text"></span><span class="wire-text short"></span><span class="wire-button"></span><span class="wire-card"></span><span class="wire-card"></span><span class="wire-card"></span>
+              </div>
+            </div><span class="comparison-tag">THE FIRST DRAFT</span>
+          </div>
+          <div class="comparison-after">
+            <div class="final-ui">
+              <div class="final-nav"><span>F.</span><span>MENU&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</span><b>ORDER ↗</b></div>
+              <div class="final-copy"><small>GOOD COFFEE. NO SHORTCUTS.</small><h3>A BETTER<br /><i>DAILY RITUAL.</i></h3><span>Freshly roasted, just the way you like it.</span><b>FIND YOUR BLEND ↗</b></div>
+              <div class="final-image"></div><span class="final-stamp">F / 01</span>
+            </div><span class="comparison-tag">THE FINISHED THING</span>
+          </div>
+          <div class="comparison-overlay"></div><div class="comparison-handle" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="15" aria-valuemax="85" aria-valuenow="50"><span>↔</span></div>
+        </div>
+      </section>
+
+      <section class="about-section section-shell section-space" id="about">
+        <div class="section-topline reveal"><span class="eyebrow"><i></i> A LITTLE ABOUT HOW I WORK</span><span class="section-counter">02 / 06</span></div>
+        <h2 class="about-heading reveal">NOT JUST CODE.<br />BUT AN <span>EXPERIENCE.</span></h2>
+        <div class="bento-grid">
+          <article class="bento-card skills-card reveal"><p class="card-eyebrow">01 / WHAT I BRING</p><h3>CORE SKILLS</h3>
+            <div class="skill"><div><span>C++ PROGRAMMING</span><small>CORE ACADEMIC FOCUS</small></div><b>78%</b><i style="--level:78%"></i></div>
+            <div class="skill"><div><span>INTERACTIVE WEB &amp; UI</span><small>DESIGN TO FUNCTION</small></div><b>82%</b><i style="--level:82%"></i></div>
+            <div class="skill"><div><span>QR &amp; POS WORKFLOWS</span><small>CONNECTED SYSTEMS</small></div><b>76%</b><i style="--level:76%"></i></div>
+            <div class="skill"><div><span>3D WEB ANIMATION</span><small>THREE.JS / GSAP</small></div><b>66%</b><i style="--level:66%"></i></div>
+          </article>
+          <article class="bento-card tools-card reveal"><p class="card-eyebrow">02 / EVERYDAY TOOLS</p><h3>THE WORKFLOW</h3>
+            <div class="tool-item"><span class="tool-icon">⌘</span><div><b>Visual Studio Code</b><small>Primary IDE</small></div><span class="tool-arrow">↗</span></div>
+            <div class="tool-item"><span class="tool-icon">⌁</span><div><b>Git &amp; GitHub</b><small>Version control &amp; deployment</small></div><span class="tool-arrow">↗</span></div>
+            <div class="tool-item"><span class="tool-icon">◎</span><div><b>Browser DevTools</b><small>Responsive testing, always</small></div><span class="tool-arrow">↗</span></div>
+            <div class="workflow-note"><span class="workflow-dot"></span> CURIOUS BY DEFAULT. PRECISE BY DESIGN.</div>
+          </article>
+          <blockquote class="quote-card reveal"><span class="quote-mark">“</span><p>From clean logic to interactive visuals — building digital products that feel alive.</p><footer>— SOLIMAN ABDELFATAH <span>(ILSEMO)</span></footer><span class="quote-watermark">“</span></blockquote>
+        </div>
+      </section>
+
+      <section class="journey-section section-shell section-space" id="experience">
+        <div class="section-topline reveal"><span class="eyebrow"><i></i> BUILT A STEP AT A TIME</span><span class="section-counter">03 / 06</span></div>
+        <div class="journey-grid"><div class="journey-timeline reveal"><h2>KEEP BUILDING.<br /><span>KEEP GROWING.</span></h2>
+          <article class="journey-item"><span class="journey-date">2026 — PRESENT</span><h3>B.Sc. Computer Science &amp; Engineering</h3><p>New Mansoura University (NMU)<br />First Year · Group 16</p></article>
+          <article class="journey-item"><span class="journey-date">2026</span><h3>Founder &amp; Developer — ILSEMO</h3><p>Building custom web solutions, QR cafe systems and interactive 3D experiences.</p></article>
+        </div><div class="journey-statement reveal"><span class="statement-mark">✳</span><h3>SMALL DETAILS.<br /><span>BIG IMPACT.</span></h3><p>I'm at the beginning of a long journey in software engineering. Every project is a chance to learn something new, solve a real problem and make the next experience better.</p><span class="statement-foot">STAY CURIOUS. KEEP SHIPPING. <i>↗</i></span></div></div>
+      </section>
+    </main>
+
+    <footer class="contact-section section-shell section-space" id="contact">
+      <div class="section-topline reveal"><span class="eyebrow"><i></i> HAVE A GOOD ONE IN MIND?</span><span class="section-counter">04 / 06</span></div>
+      <div class="footer-grid">
+        <div class="footer-cta reveal"><h2>LET'S WORK<br /><span>TOGETHER.</span></h2><p>Open to thoughtful projects, new ideas<br />and good conversations.</p><a class="button button-primary" href="https://wa.me/201063435506" target="_blank" rel="noreferrer">START A PROJECT <span>↗</span></a></div>
+        <div class="contact-links reveal"><p class="card-eyebrow">SAY HELLO DIRECTLY</p><a href="https://wa.me/201063435506" target="_blank" rel="noreferrer"><span class="contact-icon">↗</span><span><small>WHATSAPP / PHONE</small>+20 106 343 5506</span></a><a href="mailto:solimanabdelfatah65@gmail.com"><span class="contact-icon">✉</span><span><small>EMAIL</small>solimanabdelfatah65@gmail.com</span></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><span class="contact-icon">in</span><span><small>LINKEDIN</small>LET'S CONNECT</span></a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><span class="contact-icon">◎</span><span><small>INSTAGRAM</small>FOLLOW THE PROCESS</span></a></div>
+        <div class="footer-note reveal"><div class="note-glow"></div><span class="note-index">ILSEMO® / EST. 2026</span><h3>MAKE IT<br /><span>FEEL REAL.</span></h3><p>DESIGNED WITH INTENTION.<br />BUILT WITH CURIOSITY.</p><span class="note-star">✳</span></div>
+      </div>
+      <div class="footer-bottom"><div class="footer-brand">ILSEMO<span>®</span><i></i></div><div class="signature"><span>تم التصميم والإنشاء بواسطة:</span><b>By SWE: Soliman Abdelfatah</b><span>𝑖𝑙𝑠𝑒𝑚𝑜</span></div><span>© 2026 ILSEMO — SOLIMAN ABDELFATAH.<br />ALL RIGHTS RESERVED.</span><a href="#home" class="back-top">BACK TO TOP ↑</a></div>
+    </footer>
+  </body>
+</html>
