@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
 
 const exe = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const url = 'https://ilsemo-portfolio-mvj6dhgs2-solimanabdelfatah65-1384s-projects.vercel.app';
+const url = 'https://rg-lime-mu.vercel.app';
 const browser = await chromium.launch({ executablePath: exe });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
@@ -15,10 +15,11 @@ await page.waitForTimeout(2500);
 const info = await page.evaluate(() => ({
   title: document.title,
   h1: document.querySelector('h1')?.innerText?.slice(0, 120) || null,
-  navPresent: !!document.querySelector('.nav-wrap'),
-  dockPresent: !!document.querySelector('.spotlight-dock'),
+  navPresent: !!document.querySelector('.topbar'),
+  portraitPresent: !!document.querySelector('.portrait-placeholder'),
+  workspacePresent: !!document.querySelector('.workspace-art'),
   projects: document.querySelectorAll('.project-card').length,
-  footer: document.querySelector('.site-footer p')?.innerText || null,
+  footer: document.querySelector('.footer-bottom span')?.textContent?.trim() || null,
   dir: document.documentElement.dir,
   lang: document.documentElement.lang,
   overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -27,6 +28,13 @@ const info = await page.evaluate(() => ({
 
 console.log('INFO ' + JSON.stringify(info));
 console.log('ERRORS ' + JSON.stringify(errors.slice(0, 10)));
+
+await page.locator('.language-toggle').click();
+await page.waitForTimeout(600);
+console.log('RTL ' + JSON.stringify(await page.evaluate(() => ({ dir: document.documentElement.dir, lang: document.documentElement.lang }))));
+await page.locator('.theme-toggle').click();
+await page.waitForTimeout(600);
+console.log('THEME ' + (await page.evaluate(() => document.documentElement.dataset.theme)));
 
 await page.screenshot({ path: 'C:/tmp/shot-prod.png' });
 await browser.close();
