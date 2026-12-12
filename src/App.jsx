@@ -84,9 +84,8 @@ export default function App() {
           <div className="hero-side">
             <div className="portrait-frame">
               <div className="portrait-placeholder">
-                <div className="portrait-cross">+</div>
-                <div className="portrait-silhouette"><span/></div>
-                <div className="portrait-caption"><span>SA / 001</span><span>PORTRAIT SLOT</span></div>
+                <img className="portrait-photo" src="/images/profile.jpg" width="960" height="1280" alt={isAr ? 'الصورة الشخصية — سليمان عبد الفتاح' : 'Personal portrait — Soliman Abdelfatah'} />
+                <div className="portrait-caption"><span>SA / 001</span><span>{t.portrait}</span></div>
               </div>
               <div className="portrait-badge"><span>NMU</span><i/>SOFTWARE<br/>ENGINEER</div>
             </div>
@@ -114,7 +113,7 @@ export default function App() {
           </div>
           <div className="about-grid">
             <div className="about-image">
-              <div className="workspace-art"><div className="workspace-window"><div/><div/><div/><span>BUILD / THINK / REFINE</span></div><b>SA—02</b></div>
+              <div className="workspace-art"><img className="workspace-photo" src="/images/nmu-gate.jpg" alt={isAr ? 'بوابة جامعة المنصورة الجديدة' : 'New Mansoura University gate'} /><b>SA—02</b></div>
               <span className="image-note">ACADEMIC / WORKSPACE / COMMUNITY</span>
             </div>
             <div className="about-copy">

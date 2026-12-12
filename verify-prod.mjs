@@ -18,6 +18,8 @@ const info = await page.evaluate(() => ({
   navPresent: !!document.querySelector('.topbar'),
   portraitPresent: !!document.querySelector('.portrait-placeholder'),
   workspacePresent: !!document.querySelector('.workspace-art'),
+  portraitImg: document.querySelector('.portrait-photo') ? { src: document.querySelector('.portrait-photo').getAttribute('src'), complete: document.querySelector('.portrait-photo').complete, naturalWidth: document.querySelector('.portrait-photo').naturalWidth } : null,
+  workspaceImg: document.querySelector('.workspace-photo') ? { src: document.querySelector('.workspace-photo').getAttribute('src'), complete: document.querySelector('.workspace-photo').complete, naturalWidth: document.querySelector('.workspace-photo').naturalWidth } : null,
   projects: document.querySelectorAll('.project-card').length,
   footer: document.querySelector('.footer-bottom span')?.textContent?.trim() || null,
   dir: document.documentElement.dir,
