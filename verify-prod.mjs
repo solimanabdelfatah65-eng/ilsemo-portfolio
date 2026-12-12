@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
 
 const exe = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const url = 'https://ilsemo-portfolio-8amnexhu7-solimanabdelfatah65-1384s-projects.vercel.app';
+const url = 'https://ilsemo-portfolio-mvj6dhgs2-solimanabdelfatah65-1384s-projects.vercel.app';
 const browser = await chromium.launch({ executablePath: exe });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 

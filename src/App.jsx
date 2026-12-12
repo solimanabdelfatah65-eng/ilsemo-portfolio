@@ -1,285 +1,150 @@
-import {
-  useEffect,
-  useState
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowUpRight, Menu, X, Sun, Moon, MoveUpRight } from 'lucide-react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import { content, projects, stack } from './data/content'
+import ProjectCard from './components/ProjectCard'
+import SectionLabel from './components/SectionLabel'
 
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Code2,
-  Cpu,
-  Layers3,
-  Sparkles,
-  Terminal,
-  Zap
-} from "lucide-react";
-
-import { content } from "./data/content";
-
-import { usePortfolioMotion } from "./hooks/usePortfolioMotion";
-
-import Navigation from "./components/Navigation";
-
-import ProjectCard from "./components/ProjectCard";
-
-import CreativeLab from "./components/CreativeLab";
-
-const TECH_LIST = [
-  "C++",
-  "HTML5 / Canvas",
-  "Tailwind CSS",
-  "JavaScript ES6+",
-  "GSAP & Lenis",
-  "Supabase / SQL",
-  "Vercel"
-];
-
-function MagneticLink({
-  href,
-  children,
-  primary = false
-}) {
-  const [offset, setOffset] = useState({
-    x: 0,
-    y: 0
-  });
-
-  const move = (event) => {
-    if (
-      window.matchMedia("(pointer: coarse)").matches
-    ) {
-      return;
-    }
-
-    const rect =
-      event.currentTarget.getBoundingClientRect();
-
-    setOffset({
-      x:
-        (event.clientX -
-          rect.left -
-          rect.width / 2) * 0.12,
-
-      y:
-        (event.clientY -
-          rect.top -
-          rect.height / 2) * 0.12
-    });
-  };
-
-  return (
-    <a
-      href={href}
-
-      className={`button ${
-        primary
-          ? "button-primary"
-          : "button-glass"
-      }`}
-
-      onMouseMove={move}
-
-      onMouseLeave={() => {
-        setOffset({
-          x: 0,
-          y: 0
-        });
-      }}
-
-      style={{
-        transform: `translate3d(
-          ${offset.x}px,
-          ${offset.y}px,
-          0
-        )`
-      }}
-    >
-      {children}
-    </a>
-  );
-}
+gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
-  const [lang, setLang] = useState(
-    () => localStorage.getItem("ilsemo-lang") || "en"
-  );
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("ilsemo-theme") || "dark"
-  );
-
-  const t = content[lang];
-
-  usePortfolioMotion();
+  const [lang, setLang] = useState('en')
+  const [theme, setTheme] = useState('dark')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const root = useRef(null)
+  const t = content[lang]
+  const isAr = lang === 'ar'
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("ilsemo-lang", lang);
-    localStorage.setItem("ilsemo-theme", theme);
-  }, [lang, theme]);
+    document.documentElement.lang = lang
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr'
+    document.documentElement.dataset.theme = theme
+    document.documentElement.dataset.lang = lang
+  }, [lang, isAr, theme])
+
+  useLayoutEffect(() => {
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.9 })
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = (time) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-kicker, .hero-title-line, .hero-intro, .hero-actions', {
+        y: 34, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out', delay: 0.12
+      })
+      gsap.utils.toArray('.reveal').forEach((el) => {
+        gsap.fromTo(el, { y: 48, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        })
+      })
+      gsap.utils.toArray('.sticky-title').forEach((el) => {
+        ScrollTrigger.create({ trigger: el.closest('.split-section'), start: 'top top+=110', end: 'bottom bottom-=120', pin: el, pinSpacing: false })
+      })
+    }, root)
+    return () => { ctx.revert(); lenis.destroy(); gsap.ticker.remove(tick); ScrollTrigger.getAll().forEach(x => x.kill()) }
+  }, [])
+
+  const closeMenu = () => setMenuOpen(false)
+  const navLinks = [
+    ['about', t.nav[0]], ['work', t.nav[1]], ['lab', t.nav[2]], ['stack', t.nav[3]]
+  ]
 
   return (
-    <div className="portfolio" dir={lang === "ar" ? "rtl" : "ltr"}>
-      <Navigation lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} t={t} />
-      <main>
+    <div ref={root} className="site-shell">
+      <header className="topbar">
+        <a className="brand" href="#top" aria-label="ilsemo home">𝑖𝑙𝑠𝑒𝑚𝑜<span>®</span></a>
+        <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
+          {navLinks.map(([id, label], i) => <a key={id} href={`#${id}`} onClick={closeMenu}><small>0{i+1}</small>{label}</a>)}
+        </nav>
+        <div className="nav-controls">
+          <button className="language-toggle" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')} aria-label="Switch language">{lang === 'en' ? 'AR' : 'EN'}<span>↗</span></button>
+          <button className="icon-button theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle color theme">{theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}</button>
+          <button className="icon-button menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
+        </div>
+      </header>
 
-        {/* HERO */}
-        <section className="hero section-shell" id="home">
+      <main id="top">
+        <section className="hero section-frame">
           <div className="hero-copy">
-            <div className="availability hero-animate">
-              <span className="availability-dot" />
-              {t.greeting}
+            <div className="hero-kicker"><span className="live-dot"/>{t.eyebrow}</div>
+            <div className="hero-title">
+              <div className="hero-title-line">{t.role}</div>
+              <div className="hero-title-line accent-line">{t.role2}</div>
+              <div className="hero-title-line brand-line">𝑖𝑙𝑠𝑒𝑚𝑜<span>®</span></div>
             </div>
-            <h1 className="hero-animate">
-              {t.headline}
-              <span className="gradient-text">{t.highlight}</span>
-            </h1>
-            <p className="hero-description hero-animate">{t.intro}</p>
-            <div className="hero-actions hero-animate">
-              <MagneticLink href="#projects" primary>
-                {t.explore}
-                <ArrowUpRight size={18} />
-              </MagneticLink>
-              <MagneticLink href="#about">
-                {t.aboutButton}
-                <ArrowDown size={16} />
-              </MagneticLink>
-            </div>
-            <div className="hero-meta hero-animate">
-              <span><i />SOFTWARE ENGINEERING</span>
-              <span>EGYPT · WORLDWIDE</span>
+            <p className="hero-intro">{t.intro}</p>
+            <div className="hero-actions">
+              <a className="button-primary" href="#work"><span>{t.selected}</span><ArrowUpRight size={18}/></a>
+              <a className="text-link" href="#about">{t.about}<ArrowDown size={15}/></a>
             </div>
           </div>
-
-          <div className="hero-art hero-animate" data-parallax>
-            <div className="hero-glow" />
-            <div className="hero-orbit orbit-a" />
-            <div className="hero-orbit orbit-b" />
-            <div className="hero-core">
-              <span className="core-small">CREATIVE</span>
-              <span className="core-logo">i<span>.</span></span>
-              <span className="core-small">ENGINEERING</span>
+          <div className="hero-side">
+            <div className="portrait-frame">
+              <div className="portrait-placeholder">
+                <div className="portrait-cross">+</div>
+                <div className="portrait-silhouette"><span/></div>
+                <div className="portrait-caption"><span>SA / 001</span><span>PORTRAIT SLOT</span></div>
+              </div>
+              <div className="portrait-badge"><span>NMU</span><i/>SOFTWARE<br/>ENGINEER</div>
             </div>
-            <div className="floating-chip chip-code"><Code2 size={16} />CODE</div>
-            <div className="floating-chip chip-motion"><Zap size={16} />MOTION</div>
-            <div className="floating-chip chip-design"><Sparkles size={16} />DESIGN</div>
-            <span className="art-coordinate">30°02' N / 31°14' E</span>
+            <div className="side-meta"><span>EGYPT · 31° N</span><span>SCROLL TO EXPLORE ↓</span></div>
           </div>
+          <div className="hero-index"><span>01</span><i/>INTRODUCTION</div>
+        </section>
 
-          <div className="scroll-cue">
-            <span>{t.scroll}</span>
-            <span className="scroll-line" />
+        <section id="work" className="split-section section-frame">
+          <aside className="split-aside sticky-title">
+            <SectionLabel number="01">{t.selected}</SectionLabel>
+            <h2>{isAr ? <>أعمال<br/><em>مختارة.</em></> : <>SELECTED<br/><em>WORK.</em></>}</h2>
+            <p>{t.selectedSub}</p>
+            <span className="aside-count">03 / PROJECTS</span>
+          </aside>
+          <div className="split-content projects-list">
+            {projects.map(project => <ProjectCard key={project.id} project={project} lang={lang} t={t}/>)}
           </div>
         </section>
 
-        {/* PROJECTS */}
-        <section className="projects-section section-shell" id="projects">
-          <div className="section-heading" data-reveal>
-            <span className="eyebrow">{t.projectsLabel}</span>
-            <h2>
-              {t.projectsTitle}{" "}
-              <span className="gradient-text">{t.projectsHighlight}</span>
-            </h2>
-            <p>{t.projectsIntro}</p>
+        <section id="about" className="about-section section-frame">
+          <div className="about-top">
+            <SectionLabel number="02">{t.about}</SectionLabel>
+            <div className="about-heading"><h2>{t.aboutTitle}</h2><span>DESIGN × ENGINEERING</span></div>
           </div>
-          <div className="projects-grid">
-            {t.projects.map((project) => (
-              <ProjectCard key={project.id} project={project} liveLabel={t.live} />
-            ))}
-          </div>
-        </section>
-
-        {/* ABOUT */}
-        <section className="about-section section-shell" id="about">
-          <div className="section-heading" data-reveal>
-            <span className="eyebrow">{t.aboutLabel}</span>
-            <h2>
-              {t.aboutTitle}{" "}
-              <span className="gradient-text">{t.aboutHighlight}</span>
-            </h2>
-          </div>
-
           <div className="about-grid">
-            <article className="about-card profile-card" data-reveal>
-              <div className="profile-top">
-                <div className="profile-monogram">i.</div>
-                <span className="profile-status"><i />BUILDING THE NEXT</span>
-              </div>
-              <div className="profile-name">
-                Soliman<br />Abdelfatah<span>.</span>
-              </div>
-              <p>{t.aboutText}</p>
-              <div className="profile-bottom">
-                <span>SOFTWARE ENGINEER</span>
-                <span>FOUNDER · SO7BA</span>
-              </div>
-            </article>
-
-            <article className="about-card stack-card" data-reveal>
-              <div className="card-topline">
-                <span className="eyebrow">{t.stackTitle}</span>
-                <Terminal size={18} />
-              </div>
-              <div className="stack-grid">
-                {TECH_LIST.map((item, index) => (
-                  <span className="stack-item" key={item}>
-                    <i>{String(index + 1).padStart(2, "0")}</i>
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <div className="stack-footnote">
-                <Cpu size={16} />
-                <span>ENGINEERED WITH INTENTION</span>
-              </div>
-            </article>
-
-            <article className="about-card philosophy-card" data-reveal>
-              <div className="philosophy-icon"><Layers3 size={22} /></div>
-              <span className="eyebrow">MY APPROACH</span>
-              <h3>
-                Logic first.<br />
-                <span className="gradient-text">Experience always.</span>
-              </h3>
-              <p>Thoughtful architecture, expressive interfaces, and meaningful interactions.</p>
-              <span className="philosophy-mark">ILSEMO / 2026</span>
-            </article>
+            <div className="about-image">
+              <div className="workspace-art"><div className="workspace-window"><div/><div/><div/><span>BUILD / THINK / REFINE</span></div><b>SA—02</b></div>
+              <span className="image-note">ACADEMIC / WORKSPACE / COMMUNITY</span>
+            </div>
+            <div className="about-copy">
+              <span className="red-mark">“</span>
+              <p>{t.aboutCopy}</p>
+              <div className="about-foot"><span>01 — 04</span><span>CURIOUS BY NATURE.</span></div>
+            </div>
           </div>
         </section>
 
-        {/* CREATIVE LAB */}
-        <CreativeLab t={t} />
-
-        {/* CLOSING */}
-        <section className="closing-section section-shell" data-reveal>
-          <div className="closing-card">
-            <div className="closing-glow" />
-            <span className="eyebrow">THE NEXT INTERACTION</span>
-            <h2>
-              Ideas deserve<br />
-              <span className="gradient-text">exceptional execution.</span>
-            </h2>
-            <a href="#home" className="back-top">
-              BACK TO TOP <ArrowUpRight size={17} />
-            </a>
-            <span className="closing-symbol">i.</span>
+        <section id="lab" className="lab-section section-frame">
+          <div className="lab-heading">
+            <SectionLabel number="03">{t.lab}</SectionLabel>
+            <div><h2>{isAr ? <>مختبر<br/><em>الهندسة.</em></> : <>CREATIVE<br/><em>ENGINEERING.</em></>}</h2><p>{t.labSub}</p></div>
+          </div>
+          <div className="capability-list">
+            {t.capabilities.map((item, i) => <div className="capability reveal" key={item}><span>0{i+1}</span><b>{item}</b><MoveUpRight size={18}/></div>)}
           </div>
         </section>
 
+        <section id="stack" className="stack-section section-frame">
+          <div className="stack-intro"><SectionLabel number="04">{t.stack}</SectionLabel><h2>{isAr ? <>THE<br/><em>TOOLKIT.</em></> : <>THE<br/><em>TOOLKIT.</em></>}</h2><p>{t.stackSub}</p></div>
+          <div className="stack-matrix">{stack.map((item, i) => <div className="stack-item reveal" key={item}><span>0{i+1}</span><b>{item}</b><ArrowUpRight size={16}/></div>)}</div>
+        </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="site-footer">
-        <a className="footer-brand" href="#home">
-          ILSEMO<span>.</span>
-        </a>
-        <p>{t.footer}</p>
-        <span className="footer-year">© {new Date().getFullYear()}</span>
+      <footer className="footer section-frame">
+        <div className="footer-top"><span className="footer-brand">𝑖𝑙𝑠𝑒𝑚𝑜<span>®</span></span><span>{t.status}</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div>
+        <div className="footer-bottom"><span>By : SWE 𝑖𝑙𝑠𝑒𝑚𝑜</span></div>
       </footer>
-
     </div>
-  );
+  )
 }
-
-
